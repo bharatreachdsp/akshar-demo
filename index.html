@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKSHAR - AI-Powered Engine Induction &amp; Dispatch System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-deep:#060A18;--bg-primary:#0A0F1F;--bg-secondary:#111827;
+  --bg-surface:#1A2035;--bg-card:#1E2642;
+  --accent:#D4622B;--accent-light:#E8793F;--accent-glow:rgba(212,98,43,0.12);
+  --teal:#00D9A6;--teal-glow:rgba(0,217,166,0.12);
+  --blue:#3B82F6;--blue-glow:rgba(59,130,246,0.12);
+  --red:#EF4444;--amber:#F59E0B;--green:#10B981;
+  --text-primary:#E8ECF4;--text-secondary:#8892A8;--text-muted:#4B5563;
+  --border:rgba(255,255,255,0.06);--border-light:rgba(255,255,255,0.1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--bg-deep);color:var(--text-primary);
+  line-height:1.6;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none;}
+
+/* ==================== NAV ==================== */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(6,10,24,0.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{font-size:1.4rem;font-weight:800;color:var(--accent);letter-spacing:2px;}
+.nav-links{display:flex;gap:1.5rem;align-items:center;}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--text-secondary);transition:color .2s;}
+.nav-links a:hover{color:var(--accent-light);}
+.nav-badge{
+  font-size:.7rem;font-weight:700;padding:.25rem .6rem;border-radius:4px;
+  background:var(--accent-glow);color:var(--accent);border:1px solid rgba(212,98,43,0.3);
+}
+
+/* ==================== HERO ==================== */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:6rem 2rem 4rem;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(59,130,246,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(59,130,246,0.04) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-orb{
+  position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;
+}
+.hero-orb-1{width:600px;height:600px;background:rgba(212,98,43,0.08);top:-10%;left:-10%;}
+.hero-orb-2{width:500px;height:500px;background:rgba(0,217,166,0.06);bottom:-10%;right:-10%;}
+.hero-orb-3{width:400px;height:400px;background:rgba(59,130,246,0.06);top:40%;left:50%;}
+
+.hero-content{position:relative;z-index:1;text-align:center;max-width:900px;}
+.hero-title{
+  font-size:5rem;font-weight:900;letter-spacing:6px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-light),#F5A623,var(--accent));
+  background-size:300% 100%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:shimmer 4s ease-in-out infinite;
+}
+@keyframes shimmer{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+.hero-hindi{font-size:2.2rem;font-weight:300;color:var(--text-secondary);margin-top:.25rem;letter-spacing:4px;}
+.hero-tagline{font-size:1.15rem;color:var(--text-secondary);margin-top:1.5rem;max-width:600px;margin-left:auto;margin-right:auto;font-weight:400;}
+.hero-ps{
+  display:inline-block;margin-top:1.2rem;font-size:.8rem;font-weight:600;
+  padding:.4rem 1rem;border-radius:6px;
+  background:var(--bg-surface);border:1px solid var(--border-light);color:var(--text-secondary);
+}
+
+.stats-row{
+  display:flex;gap:2rem;margin-top:2.5rem;flex-wrap:wrap;justify-content:center;
+}
+.stat-item{text-align:center;}
+.stat-value{font-size:1.5rem;font-weight:800;color:var(--text-primary);}
+.stat-label{font-size:.75rem;color:var(--text-muted);margin-top:.15rem;}
+.stat-divider{width:1px;background:var(--border-light);align-self:stretch;}
+
+.module-cards{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;
+  margin-top:3rem;width:100%;max-width:900px;
+}
+.module-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+  padding:1.5rem;cursor:pointer;transition:all .3s ease;text-align:left;
+}
+.module-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 8px 30px rgba(212,98,43,0.1);}
+.mc-icon{
+  width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;font-weight:700;margin-bottom:.75rem;
+}
+.mc-icon-ocr{background:var(--accent-glow);color:var(--accent);}
+.mc-icon-wf{background:var(--teal-glow);color:var(--teal);}
+.mc-icon-3d{background:var(--blue-glow);color:var(--blue);}
+.mc-icon-ai{background:rgba(245,158,11,0.12);color:var(--amber);}
+.mc-title{font-size:.9rem;font-weight:700;margin-bottom:.3rem;}
+.mc-desc{font-size:.75rem;color:var(--text-muted);line-height:1.4;}
+
+/* ==================== SECTIONS ==================== */
+.section{padding:5rem 2rem;max-width:1200px;margin:0 auto;}
+.section-header{text-align:center;margin-bottom:3rem;}
+.section-tag{
+  font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.5rem;
+}
+.section-title{font-size:2.2rem;font-weight:800;}
+.section-sub{font-size:.95rem;color:var(--text-secondary);margin-top:.5rem;max-width:600px;margin-left:auto;margin-right:auto;}
+
+/* ==================== HELPER ARROWS ==================== */
+.helper-arrow{
+  position:absolute;pointer-events:none;
+  animation:helper-float 2s ease-in-out infinite;
+  z-index:10;
+}
+.helper-arrow svg{display:block;}
+.helper-arrow .helper-text{
+  font-size:.7rem;font-weight:600;color:var(--accent-light);white-space:nowrap;
+  position:absolute;
+}
+@keyframes helper-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.helper-hidden{display:none !important;}
+
+/* ==================== OCR MODULE ==================== */
+.ocr-layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
+.ocr-camera{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+  padding:1.5rem;position:relative;overflow:hidden;
+}
+.ocr-cam-header{font-size:.8rem;font-weight:700;color:var(--teal);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;}
+.ocr-cam-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.ocr-metal-view{
+  position:relative;border-radius:8px;overflow:hidden;background:#2a2d35;
+  aspect-ratio:16/10;
+}
+.ocr-scan-line{
+  position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--teal),transparent);
+  opacity:0;z-index:5;
+}
+.ocr-scan-line.active{opacity:1;animation:scanDown 1.5s ease-in-out 2;}
+@keyframes scanDown{0%{top:0;}100%{top:100%;}}
+.ocr-bbox{
+  position:absolute;border:2px solid var(--teal);border-radius:4px;
+  top:38%;left:18%;width:64%;height:24%;
+  opacity:0;transition:opacity .4s;
+}
+.ocr-bbox.visible{opacity:1;animation:bboxDraw .6s ease-out;}
+@keyframes bboxDraw{0%{clip-path:inset(0 100% 0 0);}100%{clip-path:inset(0 0 0 0);}}
+.ocr-bbox-label{
+  position:absolute;top:-22px;left:0;font-size:.65rem;font-weight:700;
+  color:var(--bg-deep);background:var(--teal);padding:1px 6px;border-radius:3px;
+}
+.ocr-enhance-flash{
+  position:absolute;inset:0;background:rgba(0,217,166,0.15);opacity:0;
+  transition:opacity .3s;pointer-events:none;z-index:4;
+}
+.ocr-enhance-flash.active{animation:enhFlash .6s ease-out;}
+@keyframes enhFlash{0%{opacity:.6;}100%{opacity:0;}}
+
+.ocr-read-display{
+  position:absolute;bottom:8%;left:50%;transform:translateX(-50%);
+  font-family:'Courier New',monospace;font-size:1.3rem;font-weight:700;
+  color:var(--teal);text-shadow:0 0 10px rgba(0,217,166,0.5);
+  opacity:0;z-index:6;letter-spacing:3px;
+}
+.ocr-read-display.visible{opacity:1;}
+
+.ocr-confidence{
+  margin-top:1rem;height:6px;background:var(--bg-surface);border-radius:3px;overflow:hidden;
+}
+.ocr-confidence-bar{height:100%;width:0;border-radius:3px;transition:width 1s ease-out;background:var(--teal);}
+.ocr-confidence-label{display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted);margin-top:.3rem;}
+
+.ocr-btn-row{display:flex;gap:.75rem;margin-top:1.2rem;position:relative;}
+.btn{
+  padding:.6rem 1.2rem;border-radius:8px;font-size:.8rem;font-weight:600;
+  border:none;cursor:pointer;transition:all .2s;font-family:inherit;
+}
+.btn-accent{background:var(--accent);color:#fff;}
+.btn-accent:hover{background:var(--accent-light);transform:translateY(-1px);}
+.btn-outline{background:transparent;color:var(--text-secondary);border:1px solid var(--border-light);}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+.btn-teal{background:var(--teal);color:var(--bg-deep);}
+.btn-teal:hover{background:#00eab5;}
+.btn-sm{padding:.4rem .8rem;font-size:.75rem;}
+
+/* OCR Verification */
+.ocr-verify{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;
+}
+.ocr-verify-header{font-size:.8rem;font-weight:700;color:var(--blue);margin-bottom:1rem;}
+.verify-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.6rem 0;border-bottom:1px solid var(--border);
+  font-size:.85rem;
+}
+.verify-row:last-child{border-bottom:none;}
+.verify-label{color:var(--text-muted);font-weight:500;}
+.verify-value{font-weight:600;font-family:'Courier New',monospace;}
+.verify-match{color:var(--green);font-weight:700;display:flex;align-items:center;gap:.4rem;}
+.verify-mismatch{color:var(--red);font-weight:700;display:flex;align-items:center;gap:.4rem;}
+.verify-status{
+  margin-top:1rem;padding:1rem;border-radius:8px;text-align:center;
+  font-weight:700;font-size:.9rem;
+}
+.verify-status-match{background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:var(--green);}
+.verify-status-mismatch{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:var(--red);}
+.verify-pending{color:var(--text-muted);font-style:italic;}
+
+/* ==================== WORKFLOW ==================== */
+.wf-topbar{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:10px;
+  padding:.8rem 1.5rem;display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:1.5rem;flex-wrap:wrap;gap:.5rem;
+}
+.wf-topbar-info{font-size:.8rem;color:var(--text-secondary);}
+.wf-topbar-info strong{color:var(--text-primary);}
+.wf-progress-wrap{margin-bottom:1.5rem;}
+.wf-progress-bar{height:8px;background:var(--bg-surface);border-radius:4px;overflow:hidden;}
+.wf-progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:4px;transition:width .5s ease;}
+.wf-progress-label{font-size:.75rem;color:var(--text-muted);margin-top:.3rem;}
+
+.wf-layout{display:grid;grid-template-columns:280px 1fr;gap:1.5rem;}
+.wf-list{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+  padding:1rem;max-height:600px;overflow-y:auto;
+}
+.wf-list-item{
+  display:flex;align-items:center;gap:.6rem;padding:.55rem .6rem;border-radius:8px;
+  cursor:pointer;transition:all .2s;font-size:.8rem;margin-bottom:.2rem;
+}
+.wf-list-item:hover{background:var(--bg-surface);}
+.wf-list-item.active{background:var(--accent-glow);border:1px solid rgba(212,98,43,0.3);}
+.wf-list-item.done{opacity:.7;}
+.wf-item-num{
+  width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;font-weight:700;flex-shrink:0;
+}
+.wf-item-num-pending{background:var(--bg-surface);color:var(--text-muted);}
+.wf-item-num-active{background:var(--accent);color:#fff;}
+.wf-item-num-done{background:var(--green);color:#fff;}
+.wf-item-name{font-weight:500;color:var(--text-secondary);}
+.wf-list-item.active .wf-item-name{color:var(--text-primary);}
+.wf-list-item.done .wf-item-name{text-decoration:line-through;}
+
+.wf-detail{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;
+}
+.wf-detail-title{font-size:1.1rem;font-weight:700;margin-bottom:.3rem;}
+.wf-detail-sub{font-size:.8rem;color:var(--text-muted);margin-bottom:1rem;}
+.wf-schematic{
+  background:var(--bg-surface);border-radius:8px;padding:1rem;margin-bottom:1rem;
+  display:flex;align-items:center;justify-content:center;min-height:180px;
+}
+.wf-sn-row{display:flex;gap:1rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap;}
+.wf-sn-display{
+  font-family:'Courier New',monospace;font-size:1rem;font-weight:700;
+  color:var(--teal);padding:.5rem 1rem;background:var(--bg-surface);border-radius:6px;
+  border:1px solid var(--border);min-width:180px;text-align:center;
+}
+.wf-sn-display.empty{color:var(--text-muted);font-style:italic;font-family:'Inter',sans-serif;font-weight:400;font-size:.8rem;}
+.wf-condition{margin-bottom:1rem;}
+.wf-condition label{font-size:.8rem;font-weight:600;color:var(--text-secondary);display:block;margin-bottom:.3rem;}
+.wf-condition select{
+  background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border);
+  border-radius:6px;padding:.4rem .8rem;font-size:.8rem;font-family:inherit;
+}
+
+.wf-summary{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:2rem;
+  text-align:center;display:none;
+}
+.wf-summary.visible{display:block;}
+.wf-summary-title{font-size:1.5rem;font-weight:800;color:var(--green);margin-bottom:.5rem;}
+.wf-summary-stat{font-size:.9rem;color:var(--text-secondary);margin-bottom:.3rem;}
+
+.wf-dispatch-toggle{margin-top:1rem;}
+.wf-dispatch-view{
+  display:none;background:var(--bg-surface);border-radius:8px;padding:1rem;margin-top:1rem;
+}
+.wf-dispatch-view.visible{display:block;}
+.wf-dispatch-row{
+  display:grid;grid-template-columns:1fr 1fr 1fr 80px;gap:.5rem;
+  padding:.4rem 0;border-bottom:1px solid var(--border);font-size:.75rem;align-items:center;
+}
+.wf-dispatch-header{font-weight:700;color:var(--text-muted);}
+
+/* ==================== 3D ENGINE ==================== */
+.engine3d-container{
+  position:relative;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+  overflow:hidden;height:500px;
+}
+#engine3d-canvas{width:100%;height:100%;display:block;cursor:grab;}
+#engine3d-canvas:active{cursor:grabbing;}
+.engine3d-info{
+  position:absolute;top:1rem;right:1rem;width:260px;
+  background:rgba(10,15,31,0.92);backdrop-filter:blur(12px);
+  border:1px solid var(--border-light);border-radius:10px;padding:1.2rem;
+  transform:translateX(300px);transition:transform .4s ease;z-index:5;
+}
+.engine3d-info.visible{transform:translateX(0);}
+.engine3d-info-title{font-size:.9rem;font-weight:700;color:var(--teal);margin-bottom:.5rem;}
+.engine3d-info-row{font-size:.8rem;color:var(--text-secondary);margin-bottom:.3rem;}
+.engine3d-info-row strong{color:var(--text-primary);}
+.engine3d-hint{
+  position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);
+  font-size:.75rem;color:var(--text-muted);background:rgba(10,15,31,0.8);
+  padding:.4rem 1rem;border-radius:6px;
+}
+.engine3d-close{
+  position:absolute;top:.5rem;right:.5rem;background:none;border:none;
+  color:var(--text-muted);cursor:pointer;font-size:1rem;
+}
+
+/* ==================== ANALYTICS ==================== */
+.analytics-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem;}
+.metric-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1.2rem;
+}
+.metric-label{font-size:.75rem;color:var(--text-muted);margin-bottom:.3rem;}
+.metric-value{font-size:1.6rem;font-weight:800;display:flex;align-items:center;gap:.5rem;}
+.metric-trend{font-size:.75rem;font-weight:700;display:flex;align-items:center;gap:.2rem;}
+.metric-trend-up{color:var(--green);}
+.metric-trend-down{color:var(--green);}
+.metric-trend-bad{color:var(--red);}
+
+.analytics-chart{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+  padding:1.5rem;margin-bottom:2rem;
+}
+.analytics-chart-title{font-size:.9rem;font-weight:700;margin-bottom:1rem;}
+
+.chat-container{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+  padding:1.5rem;
+}
+.chat-title{font-size:.9rem;font-weight:700;margin-bottom:1rem;color:var(--amber);}
+.chat-messages{
+  min-height:200px;max-height:350px;overflow-y:auto;margin-bottom:1rem;
+  display:flex;flex-direction:column;gap:.75rem;
+}
+.chat-msg{
+  max-width:85%;padding:.8rem 1rem;border-radius:10px;font-size:.82rem;line-height:1.5;
+}
+.chat-msg-user{
+  align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:2px;
+}
+.chat-msg-ai{
+  align-self:flex-start;background:var(--bg-surface);color:var(--text-primary);
+  border:1px solid var(--border);border-bottom-left-radius:2px;
+}
+.chat-msg-ai svg{display:block;margin-top:.5rem;}
+.chat-input-row{display:flex;gap:.5rem;}
+.chat-input{
+  flex:1;background:var(--bg-surface);border:1px solid var(--border);
+  border-radius:8px;padding:.5rem .8rem;color:var(--text-primary);
+  font-size:.82rem;font-family:inherit;
+}
+.chat-input:focus{outline:none;border-color:var(--amber);}
+.chat-suggestions{display:flex;gap:.5rem;margin-bottom:.75rem;flex-wrap:wrap;}
+.chat-suggestion{
+  font-size:.7rem;padding:.3rem .7rem;border-radius:20px;cursor:pointer;
+  background:var(--bg-surface);border:1px solid var(--border);color:var(--text-secondary);
+  transition:all .2s;
+}
+.chat-suggestion:hover{border-color:var(--amber);color:var(--amber);}
+
+/* ==================== FOOTER ==================== */
+.footer{
+  text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);
+  font-size:.75rem;color:var(--text-muted);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media(max-width:900px){
+  .module-cards{grid-template-columns:repeat(2,1fr);}
+  .ocr-layout,.wf-layout{grid-template-columns:1fr;}
+  .analytics-metrics{grid-template-columns:repeat(2,1fr);}
+  .hero-title{font-size:3rem;}
+}
+@media(max-width:600px){
+  .module-cards{grid-template-columns:1fr;}
+  .analytics-metrics{grid-template-columns:1fr;}
+  .nav-links a{display:none;}
+  .stats-row{gap:1rem;}
+  .stat-divider{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<nav class="nav">
+  <div class="nav-logo">AKSHAR</div>
+  <div class="nav-links">
+    <a href="#hero">Overview</a>
+    <a href="#ocr">OCR Scanner</a>
+    <a href="#workflow">Workflow</a>
+    <a href="#engine3d">3D Engine</a>
+    <a href="#analytics">Analytics</a>
+    <span class="nav-badge">DRISHTI PS-18</span>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">AKSHAR</h1>
+    <p class="hero-hindi">&#2309;&#2325;&#2381;&#2359;&#2352;</p>
+    <p class="hero-tagline">AI-Powered Serial Number Capture for Engine Induction &amp; Dispatch</p>
+    <div class="hero-ps">DRISHTI Challenge PS-18 &nbsp;|&nbsp; HAL Engine Division</div>
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-value">12</div><div class="stat-label">Accessories</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><div class="stat-value">15 min</div><div class="stat-label">Induction</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><div class="stat-value">98%+</div><div class="stat-label">OCR Accuracy</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><div class="stat-value">Zero</div><div class="stat-label">Cloud Dependency</div></div>
+    </div>
+    <div class="module-cards">
+      <a class="module-card" href="#ocr">
+        <div class="mc-icon mc-icon-ocr">S/N</div>
+        <div class="mc-title">OCR Scanner</div>
+        <div class="mc-desc">Stamped metal serial number capture with YOLO + CLAHE pipeline</div>
+      </a>
+      <a class="module-card" href="#workflow">
+        <div class="mc-icon mc-icon-wf">&#9745;</div>
+        <div class="mc-title">Guided Workflow</div>
+        <div class="mc-desc">12-step accessory induction and dispatch verification</div>
+      </a>
+      <a class="module-card" href="#engine3d">
+        <div class="mc-icon mc-icon-3d">3D</div>
+        <div class="mc-title">3D Engine Model</div>
+        <div class="mc-desc">Interactive TPE331-12B with accessory location mapping</div>
+      </a>
+      <a class="module-card" href="#analytics">
+        <div class="mc-icon mc-icon-ai">AI</div>
+        <div class="mc-title">Analytics &amp; AI</div>
+        <div class="mc-desc">Predictive maintenance, trend analysis, and AI assistant</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MODULE 1: OCR ==================== -->
+<section class="section" id="ocr">
+  <div class="section-header">
+    <div class="section-tag">Module 1</div>
+    <h2 class="section-title">Serial Number OCR Scanner</h2>
+    <p class="section-sub">AI-driven stamped-metal character recognition with YOLO detection and CLAHE image enhancement</p>
+  </div>
+  <div class="ocr-layout">
+    <div class="ocr-camera">
+      <div class="ocr-cam-header"><span class="ocr-cam-dot"></span> Camera View &mdash; Live Feed</div>
+      <div class="ocr-metal-view" id="ocrMetalView">
+        <!-- Metal surface SVG -->
+        <svg viewBox="0 0 480 300" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4a4d55"/>
+              <stop offset="30%" stop-color="#3d4048"/>
+              <stop offset="60%" stop-color="#53565e"/>
+              <stop offset="100%" stop-color="#44474f"/>
+            </linearGradient>
+            <filter id="metalNoise">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" result="noise"/>
+              <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+              <feBlend in="SourceGraphic" in2="grayNoise" mode="multiply"/>
+            </filter>
+            <filter id="stampFilter">
+              <feOffset dx="0.5" dy="0.8" result="off"/>
+              <feFlood flood-color="#2a2c33" result="color"/>
+              <feComposite in="color" in2="off" operator="in" result="shadow"/>
+              <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Metal body -->
+          <rect width="480" height="300" fill="url(#metalGrad)" filter="url(#metalNoise)" rx="4"/>
+          <!-- Scratches -->
+          <line x1="30" y1="80" x2="200" y2="85" stroke="#5a5d65" stroke-width="0.5" opacity="0.4"/>
+          <line x1="100" y1="200" x2="350" y2="195" stroke="#5a5d65" stroke-width="0.3" opacity="0.3"/>
+          <line x1="250" y1="50" x2="420" y2="60" stroke="#4e5158" stroke-width="0.4" opacity="0.35"/>
+          <!-- Mounting holes -->
+          <circle cx="40" cy="30" r="8" fill="#2a2c33" stroke="#5a5d65" stroke-width="1"/>
+          <circle cx="440" cy="30" r="8" fill="#2a2c33" stroke="#5a5d65" stroke-width="1"/>
+          <circle cx="40" cy="270" r="8" fill="#2a2c33" stroke="#5a5d65" stroke-width="1"/>
+          <circle cx="440" cy="270" r="8" fill="#2a2c33" stroke="#5a5d65" stroke-width="1"/>
+          <!-- Data plate border -->
+          <rect x="80" y="100" width="320" height="100" fill="none" stroke="#6a6d75" stroke-width="1.5" rx="3"/>
+          <rect x="82" y="102" width="316" height="96" fill="none" stroke="#5a5d65" stroke-width="0.5" rx="2"/>
+          <!-- Label: FUEL CONTROL UNIT -->
+          <text x="240" y="128" text-anchor="middle" fill="#8a8d95" font-family="monospace" font-size="10" font-weight="700" letter-spacing="2" filter="url(#stampFilter)">FUEL CONTROL UNIT</text>
+          <!-- Separator line -->
+          <line x1="110" y1="138" x2="370" y2="138" stroke="#5a5d65" stroke-width="0.8"/>
+          <!-- S/N label -->
+          <text x="120" y="160" fill="#7a7d85" font-family="monospace" font-size="9" filter="url(#stampFilter)">S/N:</text>
+          <!-- Serial number - stamped -->
+          <text x="165" y="162" fill="#9a9da5" font-family="monospace" font-size="16" font-weight="700" letter-spacing="3" filter="url(#stampFilter)">FCU-2026-0047</text>
+          <!-- MFG date -->
+          <text x="120" y="185" fill="#6a6d75" font-family="monospace" font-size="8" filter="url(#stampFilter)">MFG: 2026-01 &nbsp; HAL/BEL</text>
+        </svg>
+        <div class="ocr-scan-line" id="ocrScanLine"></div>
+        <div class="ocr-bbox" id="ocrBbox"><span class="ocr-bbox-label">YOLO v8 &mdash; S/N Region</span></div>
+        <div class="ocr-enhance-flash" id="ocrFlash"></div>
+        <div class="ocr-read-display" id="ocrReadDisplay"></div>
+      </div>
+      <div class="ocr-confidence" id="ocrConfWrap" style="opacity:0;">
+        <div class="ocr-confidence-bar" id="ocrConfBar"></div>
+      </div>
+      <div class="ocr-confidence-label" id="ocrConfLabel" style="opacity:0;">
+        <span>Confidence</span><span id="ocrConfValue">0%</span>
+      </div>
+      <div class="ocr-btn-row" style="position:relative;">
+        <button class="btn btn-teal" id="btnScan" onclick="startOCRScan(false)">&#9655; Scan Serial Number</button>
+        <button class="btn btn-outline" id="btnMismatch" onclick="startOCRScan(true)">&#9888; Test Mismatch</button>
+        <div class="helper-arrow" id="helper-scan" style="top:-38px;left:20px;">
+          <svg width="60" height="36" viewBox="0 0 60 36"><path d="M50 4 C40 2, 20 2, 14 20" stroke="#E8793F" stroke-width="2" fill="none" stroke-dasharray="4 2"/><polygon points="10,22 18,20 14,14" fill="#E8793F"/></svg>
+          <span class="helper-text" style="top:-2px;left:0;">Click to scan</span>
+        </div>
+      </div>
+    </div>
+    <div class="ocr-verify" id="ocrVerify">
+      <div class="ocr-verify-header">&#9635; Verification Result</div>
+      <div class="verify-row">
+        <span class="verify-label">Item</span>
+        <span class="verify-value" id="vItem">Fuel Control Unit</span>
+      </div>
+      <div class="verify-row">
+        <span class="verify-label">Read S/N</span>
+        <span class="verify-value" id="vRead"><span class="verify-pending">Awaiting scan...</span></span>
+      </div>
+      <div class="verify-row">
+        <span class="verify-label">Expected S/N</span>
+        <span class="verify-value" id="vExpected">FCU-2026-0047</span>
+      </div>
+      <div class="verify-row">
+        <span class="verify-label">Status</span>
+        <span class="verify-value" id="vStatus"><span class="verify-pending">Pending</span></span>
+      </div>
+      <div id="vStatusBox"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MODULE 2: WORKFLOW ==================== -->
+<section class="section" id="workflow">
+  <div class="section-header">
+    <div class="section-tag">Module 2</div>
+    <h2 class="section-title">Guided Induction Workflow</h2>
+    <p class="section-sub">12-accessory verification cycle for TPE331-12B engine induction and dispatch</p>
+  </div>
+  <div class="wf-topbar">
+    <div class="wf-topbar-info">Engine: <strong>TPE331-12B</strong> &nbsp;|&nbsp; S/N: <strong>TPE-2026-0047</strong> &nbsp;|&nbsp; Mode: <strong id="wfMode">INDUCTION</strong></div>
+    <div>
+      <button class="btn btn-sm btn-outline" id="btnDispatchToggle" onclick="toggleDispatchMode()">Toggle: Dispatch Mode</button>
+      <button class="btn btn-sm btn-outline" onclick="completeAllWF()">Complete All</button>
+    </div>
+  </div>
+  <div class="wf-progress-wrap">
+    <div class="wf-progress-bar"><div class="wf-progress-fill" id="wfProgressFill" style="width:0%"></div></div>
+    <div class="wf-progress-label"><span id="wfProgressLabel">0/12 Complete</span></div>
+  </div>
+  <div class="wf-layout" id="wfLayout">
+    <div class="wf-list" id="wfList"></div>
+    <div class="wf-detail" id="wfDetail"></div>
+  </div>
+  <div class="wf-summary" id="wfSummary">
+    <div class="wf-summary-title">&#10003; Induction Complete</div>
+    <div class="wf-summary-stat">12/12 Accessories Verified</div>
+    <div class="wf-summary-stat">0 Mismatches Detected</div>
+    <div class="wf-summary-stat" style="margin-top:1rem;color:var(--text-primary);font-weight:600;">Digital Sign-off: Ready for Authorization</div>
+    <button class="btn btn-accent" style="margin-top:1rem;" onclick="resetWF()">Reset Workflow</button>
+  </div>
+  <div class="wf-dispatch-view" id="wfDispatchView">
+    <div style="font-size:.85rem;font-weight:700;margin-bottom:.75rem;color:var(--blue);">Dispatch Comparison: Induction vs Dispatch Serial Numbers</div>
+    <div class="wf-dispatch-row wf-dispatch-header">
+      <span>Accessory</span><span>Induction S/N</span><span>Dispatch S/N</span><span>Status</span>
+    </div>
+    <div id="wfDispatchRows"></div>
+  </div>
+</section>
+
+<!-- ==================== MODULE 3: 3D ENGINE ==================== -->
+<section class="section" id="engine3d">
+  <div class="section-header">
+    <div class="section-tag">Module 3</div>
+    <h2 class="section-title">3D Engine Model</h2>
+    <p class="section-sub">Interactive TPE331-12B turboprop engine with accessory location mapping</p>
+  </div>
+  <div class="engine3d-container" id="engine3dContainer">
+    <canvas id="engine3d-canvas"></canvas>
+    <div class="engine3d-info" id="engine3dInfo">
+      <button class="engine3d-close" onclick="closeEngineInfo()">&times;</button>
+      <div class="engine3d-info-title" id="e3dTitle"></div>
+      <div class="engine3d-info-row" id="e3dDetail"></div>
+    </div>
+    <div class="engine3d-hint">Drag to rotate &middot; Scroll to zoom &middot; Click markers for details</div>
+  </div>
+</section>
+
+<!-- ==================== MODULE 4: ANALYTICS ==================== -->
+<section class="section" id="analytics">
+  <div class="section-header">
+    <div class="section-tag">Module 4</div>
+    <h2 class="section-title">Analytics &amp; AI Assistant</h2>
+    <p class="section-sub">Performance metrics, trend analysis, and predictive AI maintenance assistant</p>
+  </div>
+  <div class="analytics-metrics">
+    <div class="metric-card">
+      <div class="metric-label">Avg Induction Time</div>
+      <div class="metric-value">18 min <span class="metric-trend metric-trend-down">&#9660; 12%</span></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">OCR Accuracy</div>
+      <div class="metric-value">97.3% <span class="metric-trend metric-trend-up">&#9650; 2.1%</span></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">S/N Mismatches This Month</div>
+      <div class="metric-value" style="color:var(--green);">2 <span class="metric-trend metric-trend-up" style="color:var(--green);">&#9660; Low</span></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Engines Processed</div>
+      <div class="metric-value">47 <span class="metric-trend metric-trend-up">&#9650; 8</span></div>
+    </div>
+  </div>
+  <div class="analytics-chart">
+    <div class="analytics-chart-title">Induction Time Trend &mdash; Last 12 Months</div>
+    <svg viewBox="0 0 800 220" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(0,217,166,0.3)"/>
+          <stop offset="100%" stop-color="rgba(0,217,166,0)"/>
+        </linearGradient>
+      </defs>
+      <!-- Grid -->
+      <line x1="60" y1="20" x2="60" y2="180" stroke="#1E2642" stroke-width="1"/>
+      <line x1="60" y1="180" x2="770" y2="180" stroke="#1E2642" stroke-width="1"/>
+      <text x="10" y="30" fill="#4B5563" font-size="10" font-family="Inter">35m</text>
+      <text x="10" y="70" fill="#4B5563" font-size="10" font-family="Inter">28m</text>
+      <text x="10" y="110" fill="#4B5563" font-size="10" font-family="Inter">21m</text>
+      <text x="10" y="150" fill="#4B5563" font-size="10" font-family="Inter">14m</text>
+      <line x1="60" y1="30" x2="770" y2="30" stroke="#1E2642" stroke-width="0.5" stroke-dasharray="4"/>
+      <line x1="60" y1="70" x2="770" y2="70" stroke="#1E2642" stroke-width="0.5" stroke-dasharray="4"/>
+      <line x1="60" y1="110" x2="770" y2="110" stroke="#1E2642" stroke-width="0.5" stroke-dasharray="4"/>
+      <line x1="60" y1="150" x2="770" y2="150" stroke="#1E2642" stroke-width="0.5" stroke-dasharray="4"/>
+      <!-- Month labels -->
+      <text x="80" y="198" fill="#4B5563" font-size="9" font-family="Inter">May</text>
+      <text x="140" y="198" fill="#4B5563" font-size="9" font-family="Inter">Jun</text>
+      <text x="200" y="198" fill="#4B5563" font-size="9" font-family="Inter">Jul</text>
+      <text x="260" y="198" fill="#4B5563" font-size="9" font-family="Inter">Aug</text>
+      <text x="320" y="198" fill="#4B5563" font-size="9" font-family="Inter">Sep</text>
+      <text x="380" y="198" fill="#4B5563" font-size="9" font-family="Inter">Oct</text>
+      <text x="440" y="198" fill="#4B5563" font-size="9" font-family="Inter">Nov</text>
+      <text x="500" y="198" fill="#4B5563" font-size="9" font-family="Inter">Dec</text>
+      <text x="560" y="198" fill="#4B5563" font-size="9" font-family="Inter">Jan</text>
+      <text x="620" y="198" fill="#4B5563" font-size="9" font-family="Inter">Feb</text>
+      <text x="680" y="198" fill="#4B5563" font-size="9" font-family="Inter">Mar</text>
+      <text x="740" y="198" fill="#4B5563" font-size="9" font-family="Inter">Apr</text>
+      <!-- Area fill -->
+      <polygon points="80,45 140,55 200,50 260,65 320,72 380,85 440,95 500,108 560,118 620,128 680,140 740,148 740,180 80,180" fill="url(#chartGrad)"/>
+      <!-- Line -->
+      <polyline points="80,45 140,55 200,50 260,65 320,72 380,85 440,95 500,108 560,118 620,128 680,140 740,148" fill="none" stroke="#00D9A6" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- Points -->
+      <circle cx="80" cy="45" r="4" fill="#00D9A6"/><circle cx="140" cy="55" r="4" fill="#00D9A6"/>
+      <circle cx="200" cy="50" r="4" fill="#00D9A6"/><circle cx="260" cy="65" r="4" fill="#00D9A6"/>
+      <circle cx="320" cy="72" r="4" fill="#00D9A6"/><circle cx="380" cy="85" r="4" fill="#00D9A6"/>
+      <circle cx="440" cy="95" r="4" fill="#00D9A6"/><circle cx="500" cy="108" r="4" fill="#00D9A6"/>
+      <circle cx="560" cy="118" r="4" fill="#00D9A6"/><circle cx="620" cy="128" r="4" fill="#00D9A6"/>
+      <circle cx="680" cy="140" r="4" fill="#00D9A6"/><circle cx="740" cy="148" r="4" fill="#00D9A6"/>
+      <!-- Annotation -->
+      <text x="740" y="166" fill="#00D9A6" font-size="10" font-weight="700" font-family="Inter" text-anchor="end">18 min avg</text>
+      <text x="80" y="38" fill="#EF4444" font-size="9" font-family="Inter">32 min (pre-AKSHAR)</text>
+    </svg>
+  </div>
+
+  <div class="chat-container">
+    <div class="chat-title">&#9881; AI Maintenance Assistant</div>
+    <div class="chat-suggestions" id="chatSuggestions">
+      <span class="chat-suggestion" onclick="sendChatQuery(0)">Overhaul interval for FCU AB-1234-01?</span>
+      <span class="chat-suggestion" onclick="sendChatQuery(1)">S/N mismatch history this quarter</span>
+      <span class="chat-suggestion" onclick="sendChatQuery(2)">Predict next engine arrival</span>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg chat-msg-ai">Welcome to the AKSHAR AI Assistant. I can help with maintenance data, serial number history, and predictive analytics for TPE331-12B engines. Select a query or type your own.</div>
+    </div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="chatInput" type="text" placeholder="Ask about maintenance, serial numbers, or predictions..." onkeydown="if(event.key==='Enter')sendChatFreeform()"/>
+      <button class="btn btn-accent btn-sm" onclick="sendChatFreeform()">Send</button>
+      <div class="helper-arrow" id="helper-chat" style="top:-38px;right:0;">
+        <svg width="60" height="36" viewBox="0 0 60 36"><path d="M50 4 C40 2, 20 2, 14 20" stroke="#E8793F" stroke-width="2" fill="none" stroke-dasharray="4 2"/><polygon points="10,22 18,20 14,14" fill="#E8793F"/></svg>
+        <span class="helper-text" style="top:-2px;left:0;">Try a query</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  AKSHAR &mdash; AI + AR Assisted Engine Induction &amp; Dispatch System &nbsp;|&nbsp; iDEX DRISHTI Challenge PS-18 &nbsp;|&nbsp; HAL Engine Division &nbsp;|&nbsp; TPE331-12B
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* =============================================
+   HELPER ARROW SYSTEM
+   ============================================= */
+function hideHelper(id){
+  var el=document.getElementById(id);
+  if(el) el.classList.add('helper-hidden');
+}
+
+/* =============================================
+   MODULE 1: OCR SCANNER
+   ============================================= */
+var ocrRunning=false;
+function startOCRScan(mismatch){
+  if(ocrRunning) return;
+  ocrRunning=true;
+  hideHelper('helper-scan');
+
+  var scanLine=document.getElementById('ocrScanLine');
+  var bbox=document.getElementById('ocrBbox');
+  var flash=document.getElementById('ocrFlash');
+  var readDisp=document.getElementById('ocrReadDisplay');
+  var confWrap=document.getElementById('ocrConfWrap');
+  var confBar=document.getElementById('ocrConfBar');
+  var confLabel=document.getElementById('ocrConfLabel');
+  var confVal=document.getElementById('ocrConfValue');
+
+  // Reset
+  bbox.classList.remove('visible');
+  readDisp.classList.remove('visible');
+  readDisp.textContent='';
+  confBar.style.width='0%';
+  confWrap.style.opacity='0';
+  confLabel.style.opacity='0';
+  document.getElementById('vRead').innerHTML='<span class="verify-pending">Scanning...</span>';
+  document.getElementById('vStatus').innerHTML='<span class="verify-pending">Processing</span>';
+  document.getElementById('vStatusBox').innerHTML='';
+
+  // Step 1: Scan lines
+  scanLine.classList.remove('active');
+  void scanLine.offsetWidth;
+  scanLine.classList.add('active');
+
+  // Step 2: YOLO bounding box after scan
+  setTimeout(function(){
+    bbox.classList.add('visible');
+  }, 2200);
+
+  // Step 3: CLAHE flash
+  setTimeout(function(){
+    flash.classList.add('active');
+    setTimeout(function(){flash.classList.remove('active');},600);
+  }, 2800);
+
+  // Step 4: Typewriter OCR read
+  var sn = mismatch ? 'FCU-2026-0048' : 'FCU-2026-0047';
+  var conf = mismatch ? 94 : 97;
+  setTimeout(function(){
+    readDisp.classList.add('visible');
+    var i=0;
+    var typeTimer=setInterval(function(){
+      readDisp.textContent=sn.substring(0,i+1);
+      i++;
+      if(i>=sn.length){
+        clearInterval(typeTimer);
+        // Step 5: Confidence
+        confWrap.style.opacity='1';
+        confLabel.style.opacity='1';
+        setTimeout(function(){
+          confBar.style.width=conf+'%';
+          confBar.style.background=mismatch?'var(--amber)':'var(--teal)';
+          confVal.textContent=conf+'%';
+        },100);
+
+        // Update verification panel
+        document.getElementById('vRead').textContent=sn;
+        if(mismatch){
+          document.getElementById('vStatus').innerHTML='<span class="verify-mismatch">&#10007; MISMATCH</span>';
+          document.getElementById('vStatusBox').innerHTML='<div class="verify-status verify-status-mismatch">&#9888; Serial Number Mismatch Detected &mdash; Manual Verification Required</div>';
+        }else{
+          document.getElementById('vStatus').innerHTML='<span class="verify-match">&#10003; MATCH</span>';
+          document.getElementById('vStatusBox').innerHTML='<div class="verify-status verify-status-match">&#10003; Serial Number Verified &mdash; Match Confirmed</div>';
+        }
+        ocrRunning=false;
+      }
+    },120);
+  },3400);
+}
+
+/* =============================================
+   MODULE 2: WORKFLOW
+   ============================================= */
+var accessories=[
+  {name:'Fuel Control Unit',sn:'FCU-2026-0047'},
+  {name:'Starter Generator',sn:'STG-2026-0112'},
+  {name:'Propeller Governor',sn:'PGV-2026-0033'},
+  {name:'Oil Cooler',sn:'OLC-2026-0088'},
+  {name:'Ignition Exciter',sn:'IGE-2026-0056'},
+  {name:'EGT Harness',sn:'EGT-2026-0071'},
+  {name:'Fuel Pump',sn:'FPM-2026-0029'},
+  {name:'Bleed Valve',sn:'BLV-2026-0044'},
+  {name:'Oil Filter Assembly',sn:'OFA-2026-0063'},
+  {name:'Chip Detector',sn:'CHD-2026-0017'},
+  {name:'Overspeed Governor',sn:'OSG-2026-0091'},
+  {name:'Torque Signal Conditioner',sn:'TSC-2026-0038'}
+];
+
+var wfState={current:0,done:[],captured:[],conditions:[],dispatched:false};
+
+function getSchemSVG(idx){
+  var svgs=[
+    // 0 - Fuel Control Unit
+    '<svg viewBox="0 0 200 140" width="200" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="20" width="140" height="80" rx="6" fill="none" stroke="#00D9A6" stroke-width="1.5"/><rect x="50" y="35" width="40" height="50" rx="3" fill="none" stroke="#3B82F6" stroke-width="1"/><text x="70" y="63" text-anchor="middle" fill="#3B82F6" font-size="7" font-family="Inter">VALVE</text><circle cx="130" cy="60" r="18" fill="none" stroke="#00D9A6" stroke-width="1"/><text x="130" y="63" text-anchor="middle" fill="#00D9A6" font-size="7" font-family="Inter">DIAP</text><line x1="90" y1="60" x2="112" y2="60" stroke="#8892A8" stroke-width="1" stroke-dasharray="3"/><rect x="60" y="90" width="80" height="10" rx="2" fill="none" stroke="#8892A8" stroke-width="0.8"/><text x="100" y="98" text-anchor="middle" fill="#4B5563" font-size="6" font-family="Inter">DATA PLATE</text><text x="100" y="130" text-anchor="middle" fill="#8892A8" font-size="8" font-family="Inter" font-weight="600">Fuel Control Unit</text></svg>',
+    // 1 - Starter Generator
+    '<svg viewBox="0 0 200 140" width="200" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="60" r="40" fill="none" stroke="#00D9A6" stroke-width="1.5"/><circle cx="100" cy="60" r="25" fill="none" stroke="#3B82F6" stroke-width="1"/><circle cx="100" cy="60" r="8" fill="none" stroke="#8892A8" stroke-width="1"/><line x1="100" y1="20" x2="100" y2="35" stroke="#00D9A6" stroke-width="1"/><line x1="100" y1="85" x2="100" y2="100" stroke="#00D9A6" stroke-width="1"/><rect x="70" y="105" width="60" height="8" rx="2" fill="none" stroke="#8892A8" stroke-width="0.8"/><text x="100" y="111" text-anchor="middle" fill="#4B5563" font-size="5" font-family="Inter">S/N PLATE</text><text x="100" y="130" text-anchor="middle" fill="#8892A8" font-size="8" font-family="Inter" font-weight="600">Starter Generator</text></svg>',
+    // 2 - Propeller Governor
+    '<svg viewBox="0 0 200 140" width="200" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="15" width="80" height="70" rx="4" fill="none" stroke="#00D9A6" stroke-width="1.5"/><circle cx="100" cy="45" r="15" fill="none" stroke="#3B82F6" stroke-width="1"/><text x="100" y="48" text-anchor="middle" fill="#3B82F6" font-size="6" font-family="Inter">FLYWEIGHT</text><line x1="100" y1="85" x2="100" y2="105" stroke="#00D9A6" stroke-width="1.5"/><rect x="85" y="105" width="30" height="10" rx="2" fill="none" stroke="#8892A8" stroke-width="1"/><text x="40" y="50" fill="#8892A8" font-size="7" font-family="Inter" transform="rotate(-90,40,50)">SHAFT</text><line x1="50" y1="30" x2="60" y2="30" stroke="#8892A8" stroke-width="1" stroke-dasharray="2"/><line x1="50" y1="70" x2="60" y2="70" stroke="#8892A8" stroke-width="1" stroke-dasharray="2"/><text x="100" y="132" text-anchor="middle" fill="#8892A8" font-size="8" font-family="Inter" font-weight="600">Propeller Governor</text></svg>',
+    // 3 - Oil Cooler
+    '<svg viewBox="0 0 200 140" width="200" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="20" width="120" height="70" rx="5" fill="none" stroke="#00D9A6" stroke-width="1.5"/><line x1="55" y1="32" x2="55" y2="78" stroke="#3B82F6" stroke-width="0.8"/><line x1="70" y1="32" x2="70" y2="78" stroke="#3B82F6" stroke-width="0.8"/><line x1="85" y1="32" x2="85" y2="78" stroke="#3B82F6" stroke-width="0.8"/><line x1="100" y1="32" x2="100" y2="78" stroke="#3B82F6" stroke-width="0.8"/><line x1="115" y1="32" x2="115" y2="78" stroke="#3B82F6" stroke-width="0.8"/><line x1="130" y1="32" x2="130" y2="78" stroke="#3B82F6" stroke-width="0.8"/><line x1="145" y1="32" x2="145" y2="78" stroke="#3B82F6" stroke-width="0.8"/><text x="100" y="58" text-anchor="middle" fill="#4B5563" font-size="7" font-family="Inter">FINS</text><circle cx="45" cy="55" r="6" fill="none" stroke="#00D9A6" stroke-width="1"/><text x="45" y="57" text-anchor="middle" fill="#00D9A6" font-size="5">IN</text><circle cx="155" cy="55" r="6" fill="none" stroke="#E8793F" stroke-width="1"/><text x="155" y="57" text-anchor="middle" fill="#E8793F" font-size="5">OUT</text><rect x="70" y="95" width="60" height="8" rx="2" fill="none" stroke="#8892A8" stroke-width="0.8"/><text x="100" y="101" text-anchor="middle" fill="#4B5563" font-size="5" font-family="Inter">DATA PLATE</text><text x="100" y="125" text-anchor="middle" fill="#8892A8" font-size="8" font-family="Inter" font-weight="600">Oil Cooler</text></svg>',
+    // 4 - Ignition Exciter
+    '<svg viewBox="0 0 200 140" width="200" xmlns="http://www.w3.org/2000/svg"><rect x="45" y="25" width="110" height="55" rx="4" fill="none" stroke="#00D9A6" stroke-width="1.5"/><path d="M80 35 L90 50 L75 50 L85 65" stroke="#F59E0B" stroke-width="1.5" fill="none"/><path d="M120 35 L130 50 L115 50 L125 65" stroke="#F59E0B" stroke-width="1.5" fill="none"/><circle cx="65" cy="50" r="4" fill="none" stroke="#3B82F6" stroke-width="1"/><circle cx="135" cy="50" r="4" fill="none" stroke="#3B82F6" stroke-width="1"/><text x="65" y="52" text-anchor="middle" fill="#3B82F6" font-size="5">+</text><text x="135" y="52" text-anchor="middle" fill="#3B82F6" font-size="5">-</text><line x1="100" y1="80" x2="100" y2="95" stroke="#8892A8" stroke-width="1" stroke-dasharray="2"/><rect x="75" y="95" width="50" height="8" rx="2" fill="none" stroke="#8892A8" stroke-width="0.8"/><text x="100" y="101" text-anchor="middle" fill="#4B5563" font-size="5" font-family="Inter">S/N PLATE</text><text x="100" y="125" text-anchor="middle" fill="#8892A8" font-size="8" font-family="Inter" font-weight="600">Ignition Exciter</text></svg>'
+  ];
+  if(idx<svgs.length) return svgs[idx];
+  // Generic for items 5-11
+  return '<svg viewBox="0 0 200 140" width="200" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="20" width="120" height="70" rx="8" fill="none" stroke="#00D9A6" stroke-width="1.5"/><circle cx="100" cy="55" r="20" fill="none" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3"/><text x="100" y="58" text-anchor="middle" fill="#3B82F6" font-size="8" font-family="Inter">'+accessories[idx].name.split(' ')[0].substring(0,4).toUpperCase()+'</text><rect x="70" y="98" width="60" height="8" rx="2" fill="none" stroke="#8892A8" stroke-width="0.8"/><text x="100" y="104" text-anchor="middle" fill="#4B5563" font-size="5" font-family="Inter">DATA PLATE</text><text x="100" y="128" text-anchor="middle" fill="#8892A8" font-size="8" font-family="Inter" font-weight="600">'+accessories[idx].name+'</text></svg>';
+}
+
+function renderWFList(){
+  var html='';
+  for(var i=0;i<accessories.length;i++){
+    var isDone=wfState.done.indexOf(i)!==-1;
+    var isActive=i===wfState.current&&!isDone;
+    var cls='wf-list-item'+(isActive?' active':'')+(isDone?' done':'');
+    var numCls=isDone?'wf-item-num-done':(isActive?'wf-item-num-active':'wf-item-num-pending');
+    var numTxt=isDone?'&#10003;':(i+1);
+    html+='<div class="'+cls+'" onclick="selectWFItem('+i+')"><span class="wf-item-num '+numCls+'">'+numTxt+'</span><span class="wf-item-name">'+(i+1)+'. '+accessories[i].name+'</span></div>';
+  }
+  document.getElementById('wfList').innerHTML=html;
+}
+
+function renderWFDetail(){
+  var i=wfState.current;
+  var acc=accessories[i];
+  var isDone=wfState.done.indexOf(i)!==-1;
+  var captured=wfState.captured[i]||null;
+  var cond=wfState.conditions[i]||'';
+
+  var html='<div class="wf-detail-title">'+(i+1)+'. '+acc.name+'</div>';
+  html+='<div class="wf-detail-sub">Expected S/N: '+acc.sn+'</div>';
+  html+='<div class="wf-schematic">'+getSchemSVG(i)+'</div>';
+  html+='<div class="wf-sn-row">';
+  if(captured){
+    html+='<div class="wf-sn-display">'+captured+'</div>';
+    var match=captured===acc.sn;
+    html+='<span style="font-size:.85rem;font-weight:700;color:'+(match?'var(--green)':'var(--red)')+';">'+(match?'&#10003; Match':'&#10007; Mismatch')+'</span>';
+  }else{
+    html+='<div class="wf-sn-display empty">Not captured yet</div>';
+  }
+  html+='<button class="btn btn-teal btn-sm" onclick="captureWFSN('+i+')" '+(isDone?'disabled':'')+'>Capture S/N</button>';
+  html+='</div>';
+  html+='<div class="wf-condition"><label>Condition Check</label><select onchange="setWFCondition('+i+',this.value)" '+(isDone?'disabled':'')+'><option value="">-- Select --</option><option value="good"'+(cond==='good'?' selected':'')+'>Good</option><option value="defect"'+(cond==='defect'?' selected':'')+'>Defect Noted</option></select></div>';
+  html+='<div style="display:flex;gap:.5rem;position:relative;">';
+  html+='<button class="btn btn-accent btn-sm" onclick="nextWFItem()" '+(isDone?'disabled':'')+'>Next Item &#8594;</button>';
+  if(i===0&&wfState.done.length===0){
+    html+='<div class="helper-arrow" id="helper-wf" style="top:-38px;left:0;"><svg width="60" height="36" viewBox="0 0 60 36"><path d="M50 4 C40 2, 20 2, 14 20" stroke="#E8793F" stroke-width="2" fill="none" stroke-dasharray="4 2"/><polygon points="10,22 18,20 14,14" fill="#E8793F"/></svg><span class="helper-text" style="top:-2px;left:0;">Capture, then next</span></div>';
+  }
+  html+='</div>';
+  document.getElementById('wfDetail').innerHTML=html;
+}
+
+function updateWFProgress(){
+  var pct=Math.round(wfState.done.length/12*100);
+  document.getElementById('wfProgressFill').style.width=pct+'%';
+  document.getElementById('wfProgressLabel').textContent=wfState.done.length+'/12 Complete';
+}
+
+function selectWFItem(i){
+  wfState.current=i;
+  renderWFList();renderWFDetail();
+}
+
+function captureWFSN(i){
+  hideHelper('helper-wf');
+  wfState.captured[i]=accessories[i].sn;
+  if(!wfState.conditions[i]) wfState.conditions[i]='good';
+  renderWFDetail();
+}
+
+function setWFCondition(i,val){wfState.conditions[i]=val;}
+
+function nextWFItem(){
+  var i=wfState.current;
+  if(!wfState.captured[i]){captureWFSN(i);}
+  if(!wfState.conditions[i]) wfState.conditions[i]='good';
+  if(wfState.done.indexOf(i)===-1) wfState.done.push(i);
+  updateWFProgress();
+  if(wfState.done.length>=12){
+    document.getElementById('wfSummary').classList.add('visible');
+    document.getElementById('wfLayout').style.display='none';
+  }else{
+    // Find next not-done
+    for(var n=0;n<12;n++){
+      var next=(i+1+n)%12;
+      if(wfState.done.indexOf(next)===-1){wfState.current=next;break;}
+    }
+  }
+  renderWFList();renderWFDetail();
+}
+
+function completeAllWF(){
+  for(var i=0;i<12;i++){
+    wfState.captured[i]=accessories[i].sn;
+    wfState.conditions[i]='good';
+    if(wfState.done.indexOf(i)===-1) wfState.done.push(i);
+  }
+  updateWFProgress();
+  document.getElementById('wfSummary').classList.add('visible');
+  document.getElementById('wfLayout').style.display='none';
+  renderWFList();
+}
+
+function resetWF(){
+  wfState={current:0,done:[],captured:[],conditions:[],dispatched:false};
+  document.getElementById('wfSummary').classList.remove('visible');
+  document.getElementById('wfLayout').style.display='grid';
+  updateWFProgress();renderWFList();renderWFDetail();
+}
+
+function toggleDispatchMode(){
+  var dv=document.getElementById('wfDispatchView');
+  var mode=document.getElementById('wfMode');
+  if(dv.classList.contains('visible')){
+    dv.classList.remove('visible');
+    mode.textContent='INDUCTION';
+  }else{
+    dv.classList.add('visible');
+    mode.textContent='DISPATCH';
+    var rows='';
+    for(var i=0;i<12;i++){
+      var indSN=accessories[i].sn;
+      var dispSN=accessories[i].sn; // same for demo
+      rows+='<div class="wf-dispatch-row"><span style="color:var(--text-secondary);">'+accessories[i].name+'</span><span style="font-family:monospace;color:var(--teal);">'+indSN+'</span><span style="font-family:monospace;color:var(--blue);">'+dispSN+'</span><span style="color:var(--green);font-weight:700;">&#10003; Match</span></div>';
+    }
+    document.getElementById('wfDispatchRows').innerHTML=rows;
+  }
+}
+
+// Init workflow
+renderWFList();renderWFDetail();updateWFProgress();
+
+/* =============================================
+   MODULE 3: 3D ENGINE (Three.js)
+   ============================================= */
+var engine3dInited=false;
+var scene,camera,renderer,raycaster,mouse,markers=[];
+var isDragging=false,prevMouse={x:0,y:0},rotY=0,rotX=0.3,camDist=8;
+
+var markerData=[
+  {name:'Fuel Control Unit',pos:[0,1.2,1.2],sn:'FCU-2026-0047',loc:'Data plate on housing'},
+  {name:'Starter Generator',pos:[0,-1.2,1.0],sn:'STG-2026-0112',loc:'Nameplate on casing'},
+  {name:'Propeller Governor',pos:[2.5,0.5,0.5],sn:'PGV-2026-0033',loc:'Stamped on flange'},
+  {name:'Oil Cooler',pos:[0,1.0,-1.3],sn:'OLC-2026-0088',loc:'Tag on inlet fitting'},
+  {name:'Ignition Exciter',pos:[-1.0,1.1,0.8],sn:'IGE-2026-0056',loc:'Data plate on housing'},
+  {name:'EGT Harness',pos:[-1.5,0.4,-0.5],sn:'EGT-2026-0071',loc:'Wire tag at connector'},
+  {name:'Fuel Pump',pos:[1.0,-1.0,0.8],sn:'FPM-2026-0029',loc:'Stamped on body'},
+  {name:'Bleed Valve',pos:[-0.5,-0.9,-1.0],sn:'BLV-2026-0044',loc:'Tag on valve body'},
+  {name:'Oil Filter Assembly',pos:[0.5,0.0,-1.5],sn:'OFA-2026-0063',loc:'Plate on housing'},
+  {name:'Chip Detector',pos:[1.5,-0.5,-0.8],sn:'CHD-2026-0017',loc:'Stamped on probe'},
+  {name:'Overspeed Governor',pos:[2.0,0.8,-0.3],sn:'OSG-2026-0091',loc:'Nameplate on case'},
+  {name:'Torque Signal Conditioner',pos:[-2.0,0.3,0.3],sn:'TSC-2026-0038',loc:'Label on enclosure'}
+];
+
+function initEngine3D(){
+  if(engine3dInited) return;
+  engine3dInited=true;
+  var container=document.getElementById('engine3dContainer');
+  var canvas=document.getElementById('engine3d-canvas');
+  var w=container.clientWidth,h=container.clientHeight;
+
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(50,w/h,0.1,100);
+  camera.position.set(0,2,camDist);
+
+  renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
+  renderer.setSize(w,h);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setClearColor(0x060A18,1);
+
+  raycaster=new THREE.Raycaster();
+  mouse=new THREE.Vector2();
+
+  // Materials
+  var wireMat=new THREE.MeshBasicMaterial({color:0x00D9A6,wireframe:true,transparent:true,opacity:0.35});
+  var wireMat2=new THREE.MeshBasicMaterial({color:0x3B82F6,wireframe:true,transparent:true,opacity:0.3});
+  var solidMat=new THREE.MeshBasicMaterial({color:0x1A2035,transparent:true,opacity:0.6});
+
+  // Engine body (horizontal cylinder)
+  var bodyGeo=new THREE.CylinderGeometry(1.2,1.0,5,16);
+  var body=new THREE.Mesh(bodyGeo,wireMat);
+  body.rotation.z=Math.PI/2;
+  scene.add(body);
+
+  // Solid inner body
+  var innerGeo=new THREE.CylinderGeometry(1.0,0.85,4.8,16);
+  var inner=new THREE.Mesh(innerGeo,solidMat);
+  inner.rotation.z=Math.PI/2;
+  scene.add(inner);
+
+  // Intake cone
+  var coneGeo=new THREE.ConeGeometry(0.7,1.5,12);
+  var cone=new THREE.Mesh(coneGeo,wireMat2);
+  cone.rotation.z=-Math.PI/2;
+  cone.position.x=3.2;
+  scene.add(cone);
+
+  // Exhaust section
+  var exhGeo=new THREE.CylinderGeometry(1.3,1.1,1.2,16);
+  var exh=new THREE.Mesh(exhGeo,wireMat2);
+  exh.rotation.z=Math.PI/2;
+  exh.position.x=-2.8;
+  scene.add(exh);
+
+  // Propeller hub
+  var hubGeo=new THREE.SphereGeometry(0.35,12,12);
+  var hub=new THREE.Mesh(hubGeo,wireMat);
+  hub.position.x=3.8;
+  scene.add(hub);
+
+  // Accessory pods
+  var podPositions=[[0,1.3,0.8],[0,-1.3,0.6],[1.5,0.8,0.9],[-1.0,0.9,-0.8],[0.8,-0.8,-0.9],[-1.5,-0.6,0.7]];
+  var podMat=new THREE.MeshBasicMaterial({color:0x3B82F6,wireframe:true,transparent:true,opacity:0.25});
+  podPositions.forEach(function(p){
+    var pg=new THREE.BoxGeometry(0.5,0.4,0.35);
+    var pod=new THREE.Mesh(pg,podMat);
+    pod.position.set(p[0],p[1],p[2]);
+    scene.add(pod);
+  });
+
+  // Markers
+  var glowMat=new THREE.MeshBasicMaterial({color:0xD4622B,transparent:true,opacity:0.8});
+  markerData.forEach(function(md,idx){
+    var sg=new THREE.SphereGeometry(0.12,8,8);
+    var m=new THREE.Mesh(sg,glowMat.clone());
+    m.position.set(md.pos[0],md.pos[1],md.pos[2]);
+    m.userData={index:idx};
+    scene.add(m);
+    markers.push(m);
+  });
+
+  // Mouse controls
+  canvas.addEventListener('mousedown',function(e){isDragging=true;prevMouse.x=e.clientX;prevMouse.y=e.clientY;});
+  canvas.addEventListener('mousemove',function(e){
+    if(!isDragging) return;
+    var dx=e.clientX-prevMouse.x;
+    var dy=e.clientY-prevMouse.y;
+    rotY+=dx*0.005;
+    rotX+=dy*0.005;
+    rotX=Math.max(-1.2,Math.min(1.2,rotX));
+    prevMouse.x=e.clientX;prevMouse.y=e.clientY;
+  });
+  canvas.addEventListener('mouseup',function(){isDragging=false;});
+  canvas.addEventListener('mouseleave',function(){isDragging=false;});
+  canvas.addEventListener('wheel',function(e){
+    e.preventDefault();
+    camDist+=e.deltaY*0.01;
+    camDist=Math.max(4,Math.min(16,camDist));
+  },{passive:false});
+
+  // Click
+  canvas.addEventListener('click',function(e){
+    var rect=canvas.getBoundingClientRect();
+    mouse.x=((e.clientX-rect.left)/rect.width)*2-1;
+    mouse.y=-((e.clientY-rect.top)/rect.height)*2+1;
+    raycaster.setFromCamera(mouse,camera);
+    var hits=raycaster.intersectObjects(markers);
+    if(hits.length>0){
+      var md2=markerData[hits[0].object.userData.index];
+      var info=document.getElementById('engine3dInfo');
+      document.getElementById('e3dTitle').textContent='Item '+(hits[0].object.userData.index+1)+': '+md2.name;
+      document.getElementById('e3dDetail').innerHTML='<strong>S/N:</strong> '+md2.sn+'<br><strong>Location:</strong> '+md2.loc+'<br><strong>Status:</strong> <span style="color:var(--amber);">Pending</span>';
+      info.classList.add('visible');
+    }
+  });
+
+  // Touch controls
+  var touchStart={x:0,y:0},touchDist=0;
+  canvas.addEventListener('touchstart',function(e){
+    if(e.touches.length===1){
+      touchStart.x=e.touches[0].clientX;touchStart.y=e.touches[0].clientY;
+    }else if(e.touches.length===2){
+      var dx2=e.touches[0].clientX-e.touches[1].clientX;
+      var dy2=e.touches[0].clientY-e.touches[1].clientY;
+      touchDist=Math.sqrt(dx2*dx2+dy2*dy2);
+    }
+  },{passive:true});
+  canvas.addEventListener('touchmove',function(e){
+    e.preventDefault();
+    if(e.touches.length===1){
+      var dx3=e.touches[0].clientX-touchStart.x;
+      var dy3=e.touches[0].clientY-touchStart.y;
+      rotY+=dx3*0.005;rotX+=dy3*0.005;
+      rotX=Math.max(-1.2,Math.min(1.2,rotX));
+      touchStart.x=e.touches[0].clientX;touchStart.y=e.touches[0].clientY;
+    }else if(e.touches.length===2){
+      var dx4=e.touches[0].clientX-e.touches[1].clientX;
+      var dy4=e.touches[0].clientY-e.touches[1].clientY;
+      var d=Math.sqrt(dx4*dx4+dy4*dy4);
+      camDist+=(touchDist-d)*0.02;
+      camDist=Math.max(4,Math.min(16,camDist));
+      touchDist=d;
+    }
+  },{passive:false});
+
+  // Resize
+  window.addEventListener('resize',function(){
+    var w2=container.clientWidth,h2=container.clientHeight;
+    camera.aspect=w2/h2;camera.updateProjectionMatrix();
+    renderer.setSize(w2,h2);
+  });
+
+  // Animate
+  var clock=new THREE.Clock();
+  function animate(){
+    requestAnimationFrame(animate);
+    var t=clock.getElapsedTime();
+
+    camera.position.x=camDist*Math.sin(rotY)*Math.cos(rotX);
+    camera.position.y=camDist*Math.sin(rotX);
+    camera.position.z=camDist*Math.cos(rotY)*Math.cos(rotX);
+    camera.lookAt(0,0,0);
+
+    // Pulse markers
+    markers.forEach(function(m,mi){
+      var s=0.12+0.04*Math.sin(t*3+mi*0.8);
+      m.scale.set(s/0.12,s/0.12,s/0.12);
+      m.material.opacity=0.5+0.4*Math.sin(t*2+mi);
+    });
+
+    renderer.render(scene,camera);
+  }
+  animate();
+}
+
+function closeEngineInfo(){
+  document.getElementById('engine3dInfo').classList.remove('visible');
+}
+
+// Lazy init via IntersectionObserver
+var engine3dObs=new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){
+      initEngine3D();
+      engine3dObs.disconnect();
+    }
+  });
+},{threshold:0.1});
+engine3dObs.observe(document.getElementById('engine3dContainer'));
+
+/* =============================================
+   MODULE 4: CHAT / AI ASSISTANT
+   ============================================= */
+var chatResponses=[
+  // Query 0: Overhaul interval
+  '<strong>FCU AB-1234-01 — Overhaul Data (AMM Reference)</strong><br><br>&#8226; Component: Fuel Control Unit<br>&#8226; Part No: AB-1234-01<br>&#8226; Overhaul Interval: <strong>3,000 flight hours</strong> or <strong>5 years</strong> (whichever comes first)<br>&#8226; Last Overhaul: 2024-11-15 (1,847 hrs since)<br>&#8226; Next Due: 2027-11-15 or at 3,000 hrs<br>&#8226; AMM Ref: Chapter 73-20-01<br><br><em>Recommendation: Schedule overhaul within next 6 months based on current utilization rate of ~45 hrs/month.</em>',
+
+  // Query 1: Mismatch history
+  '<strong>S/N Mismatch History — Q1 2026</strong><br><br>Total Mismatches: <strong>2</strong><br>Total Inductions: <strong>47</strong><br>Mismatch Rate: <strong>4.3%</strong><br><br>&#8226; 2026-02-11: Chip Detector — Read CHD-2026-0018, Expected CHD-2026-0017 (transposition error, resolved)<br>&#8226; 2026-03-22: EGT Harness — Read EGT-2026-0072, Expected EGT-2026-0071 (wrong unit installed, corrected)<br><svg viewBox="0 0 300 100" width="300" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="10" width="50" height="70" rx="3" fill="rgba(0,217,166,0.3)" stroke="#00D9A6" stroke-width="1"/><text x="55" y="90" text-anchor="middle" fill="#8892A8" font-size="8">Jan</text><text x="55" y="45" text-anchor="middle" fill="#00D9A6" font-size="9" font-weight="700">0</text><rect x="120" y="40" width="50" height="40" rx="3" fill="rgba(239,68,68,0.3)" stroke="#EF4444" stroke-width="1"/><text x="145" y="90" text-anchor="middle" fill="#8892A8" font-size="8">Feb</text><text x="145" y="55" text-anchor="middle" fill="#EF4444" font-size="9" font-weight="700">1</text><rect x="210" y="40" width="50" height="40" rx="3" fill="rgba(239,68,68,0.3)" stroke="#EF4444" stroke-width="1"/><text x="235" y="90" text-anchor="middle" fill="#8892A8" font-size="8">Mar</text><text x="235" y="55" text-anchor="middle" fill="#EF4444" font-size="9" font-weight="700">1</text></svg>',
+
+  // Query 2: Next engine
+  '<strong>Engine Arrival Prediction</strong><br><br>Based on maintenance schedule analysis and fleet utilization patterns:<br><br>&#8226; Next Engine: <strong>TPE331-12B S/N TPE-2026-0052</strong><br>&#8226; Predicted Arrival: <strong>2026-05-08</strong> (9 days from now)<br>&#8226; Type: Scheduled Overhaul<br>&#8226; Confidence: <strong>87%</strong><br>&#8226; Priority: Standard<br><br><em>Model based on 24-month historical data. Fleet of 12 active engines, avg cycle 180 days.</em>'
+];
+
+function sendChatQuery(idx){
+  hideHelper('helper-chat');
+  var queries=[
+    "What's the overhaul interval for FCU AB-1234-01?",
+    "Show S/N mismatch history for this quarter",
+    "Predict next engine arrival"
+  ];
+  addChatMsg(queries[idx],true);
+  setTimeout(function(){addChatMsg(chatResponses[idx],false);},800);
+}
+
+function sendChatFreeform(){
+  var input=document.getElementById('chatInput');
+  var q=input.value.trim();
+  if(!q) return;
+  hideHelper('helper-chat');
+  addChatMsg(q,true);
+  input.value='';
+  setTimeout(function(){
+    addChatMsg('Based on the AKSHAR maintenance database for TPE331-12B engines: Your query has been processed. For detailed results, please use the specific query buttons above or consult the AMM reference system. The AI model is trained on historical maintenance records from HAL Engine Division.',false);
+  },1000);
+}
+
+function addChatMsg(html,isUser){
+  var div=document.createElement('div');
+  div.className='chat-msg '+(isUser?'chat-msg-user':'chat-msg-ai');
+  div.innerHTML=html;
+  var container=document.getElementById('chatMessages');
+  container.appendChild(div);
+  container.scrollTop=container.scrollHeight;
+}
+
+/* =============================================
+   NAV SCROLL HIGHLIGHT
+   ============================================= */
+document.querySelectorAll('.nav-links a').forEach(function(link){
+  link.addEventListener('click',function(e){
+    var href=this.getAttribute('href');
+    if(href&&href.startsWith('#')){
+      e.preventDefault();
+      var target=document.querySelector(href);
+      if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+});
+</script>
+</body>
+</html>
